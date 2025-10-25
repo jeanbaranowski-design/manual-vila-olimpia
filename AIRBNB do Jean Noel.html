@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Manual de Boas-Vindas — Vila Olímpia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --font-primary: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --color-primary: #007aff; /* Azul moderno (estilo Apple) */
+      --color-primary-dark: #0056b3;
+      --color-text: #222;
+      --color-text-muted: #555;
+      --color-bg: #f4f7f9; /* Fundo mais suave */
+      --color-card-bg: #ffffff;
+      --color-border: #e9e9e9;
+      --color-code-bg: #f3f4f6;
+      --shadow: 0 10px 30px rgba(0, 20, 50, 0.07);
+      --border-radius-m: 8px;
+      --border-radius-l: 16px;
+    }
+
+    /* Reset básico e Configurações Globais */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth; /* Rolagem suave ao clicar nos links da nav */
+    }
+
+    body {
+      font-family: var(--font-primary);
+      color: var(--color-text);
+      margin: 0;
+      padding: 24px;
+      line-height: 1.6;
+      background-color: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Container Principal */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--color-card-bg);
+      padding: 2.5rem;
+      border-radius: var(--border-radius-l);
+      box-shadow: var(--shadow);
+    }
+
+    /* --- Imagem e Cabeçalho --- */
+    .header-image {
+      width: 100%;
+      height: 300px; /* Ajuste a altura conforme sua foto */
+      object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
+      border-radius: var(--border-radius-m);
+      margin-bottom: 2rem;
+      background-color: var(--color-border); /* Cor de fundo enquanto a imagem carrega */
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    header p.lead {
+      margin: 0 0 24px;
+      color: var(--color-text-muted);
+      font-size: 1.1rem;
+    }
+    
+    header .muted {
+      background: var(--color-bg);
+      padding: 12px;
+      border-radius: var(--border-radius-m);
+    }
+
+    /* --- Navegação (Sumário) --- */
+    nav {
+      margin: 24px 0;
+      padding: 16px;
+      background: var(--color-bg);
+      border-radius: var(--border-radius-m);
+      display: flex;
+      flex-wrap: wrap; /* Links quebram para a próxima linha se não couberem */
+      gap: 12px; /* Espaçamento moderno entre os links */
+      align-items: center;
+    }
+
+    nav strong {
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 6px 14px;
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 20px; /* Estilo "pílula" */
+      color: var(--color-primary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease-out;
+    }
+
+    nav a:hover, nav a:focus {
+      background: var(--color-primary);
+      color: var(--color-card-bg);
+      border-color: var(--color-primary);
+      transform: translateY(-1px);
+    }
+
+    /* --- Seções --- */
+    section {
+      margin: 32px 0; /* Mais respiro */
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    
+    /* Remove a borda da última seção */
+    section:last-of-type,
+    section#vila-olimpia { /* O ID é mais específico que a pseudo-classe */
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 24px 0 16px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 20px 0 10px;
+    }
+
+    /* Links Padrão */
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: var(--color-primary-dark);
+    }
+
+    /* --- Classes Utilitárias --- */
+    .muted {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+    }
+
+    .code {
+      background: var(--color-code-bg);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      color: #d73a49; /* Cor estilo GitHub para destaque */
+      font-size: 0.95rem;
+      border: 1px solid var(--color-border);
+    }
+
+    /* Botão de Call-to-Action (CTA) */
+    .cta {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 18px;
+      border-radius: var(--border-radius-m);
+      background: var(--color-primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s ease-out;
+    }
+
+    .cta:hover {
+      background-color: var(--color-primary-dark);
+      text-decoration: none;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.2);
+    }
+
+    /* Listas */
+    ul {
+      margin: 16px 0 16px 20px;
+      padding-left: 20px;
+    }
+
+    ul li {
+      margin-bottom: 10px; /* Mais espaçamento entre itens */
+    }
+
+    /* --- Seção "Explorando" --- */
+    .places {
+      margin-top: 16px;
+      display: grid;
+      /* Cria colunas responsivas: 2 em telas médias, 1 em pequenas */
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .places-group {
+      /* Agrupador para "Para comer" e "Cultura" */
+    }
+    
+    .places a {
+      display: block;
+      margin-bottom: 8px;
+      padding: 14px 16px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-m);
+      text-decoration: none;
+      color: var(--color-text);
+      font-weight: 500;
+      transition: all 0.2s ease-out;
+    }
+
+    .places a:hover {
+      border-color: var(--color-primary);
+      background: #fcfcfc;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      text-decoration: none;
+    }
+
+    /* --- Rodapé --- */
+    footer {
+      margin-top: 32px;
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+      border-top: 1px solid var(--color-border);
+      padding-top: 32px;
+    }
+
+    /* --- Responsividade --- */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+      .container {
+        padding: 1.5rem; /* Menos padding em telas pequenas */
+      }
+      .header-image {
+        height: 200px; /* Banner menor no mobile */
+      }
+      header h1 {
+        font-size: 1.7rem;
+      }
+      h2 {
+        font-size: 1.4rem;
+      }
+      nav {
+        /* Links do sumário ficam em coluna */
+        flex-direction: column;
+        align-items: stretch;
+      }
+      nav a {
+        text-align: center;
+      }
+      .places {
+        /* Força uma coluna única no mobile */
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <img 
+      src="https://images.unsplash.com/photo-1519098901909-b152ba38f6b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" 
+      alt="Vista do skyline de São Paulo a partir da Vila Olímpia" 
+      class="header-image"
+    >
+
+    <header>
+      <h1>✨ Seja bem-vindo ao seu refúgio na Vila Olímpia!</h1>
+      <p class="lead">Olá! É um prazer receber você em nosso apartamento no 18º andar, com vista para o Parque do Povo e o skyline de São Paulo. Fique à vontade, a casa é sua!</p>
+      <p class="muted">Copie e cole este texto final no seu documento (Google Docs, Canva, etc.) para gerar o seu QR Code.</p>
+    </header>
+
+    <section id="contato">
+      <h2>Contato Rápido</h2>
+      <p>Jean Noel — <strong>disponível 24h</strong>.</p>
+      <p>
+        <a href="https://wa.me/55[SEU_NUMERO_SEM_+]" target="_blank" rel="noopener" class="cta">Abrir WhatsApp</a>
+      </p>
+      <p style="margin-top: 20px;">
+        Telefone: <a href="tel:+55[SEU_TEL]">+55 [SEU_TEL]</a><br>
+        E-mail: <a href="mailto:jean@[seu-dominio].com">jean@[seu-dominio].com</a>
+      </p>
+      <p class="muted">Estou à disposição 24 horas por dia. Se eu não responder, por favor, me ligue.</p>
+    </section>
+
+    <nav aria-label="Sumário">
+      <strong>Sumário:</strong>
+      <a href="#checkin">Check-in & Acesso</a>
+      <a href="#estacionamento">Estacionamento</a>
+      <a href="#guia-apartamento">Guia do Apartamento</a>
+      <a href="#comodidades">Comodidades</a>
+      <a href="#regras">Regras</a>
+      <a href="#checkout">Check-out</a>
+      <a href="#vila-olimpia">Vila Olímpia</a>
+    </nav>
+
+    <section id="checkin">
+      <h2>🔑 Check-in e Acesso ao Prédio</h2>
+      <p><strong>Horário de Check-in:</strong> a partir das 15:00.</p>
+
+      <h3>Passo 1 — Envio de Documentos (Obrigatório)</h3>
+      <p>Antes da chegada, envie a foto do documento de identificação (RG ou CNH) de <strong>todos os hóspedes</strong> pelo chat do Airbnb. Essa é uma exigência do condomínio para liberar o acesso.</p>
+
+      <h3>Passo 2 — Cadastro na Recepção (Primeiro Acesso)</h3>
+      <p>Ao chegar, dirija-se à recepção. Após checagem, será feito o cadastro de biometria facial, que liberará acesso aos elevadores e portas principais durante a estadia.</p>
+
+      <h3>Passo 3 — Acesso ao Apartamento (Fechadura Digital)</h3>
+      <p>Sua senha pessoal será enviada antes do check-in.</p>
+      <p><strong>Como usar:</strong> digite a senha e <strong>sempre</strong> pressione a tecla <span class="code">*</span> (asterisco) no canto inferior esquerdo para abrir.</p>
+      <p>Você pode modificar a senha ou criar senhas adicionais para outros ocupantes, se desejar.</p>
+    </section>
+
+    <section id="estacionamento">
+      <h2>🚗 Estacionamento (1 vaga gratuita)</h2>
+      <p><strong>Ação necessária:</strong> envie modelo e placa do veículo pelo chat do Airbnb antes da chegada.</p>
+
+      <h3>Instruções de chegada</h3>
+      <p><strong>Em horário comercial:</strong> na entrada da garagem, retire o ticket com código de barras na cancela. Estacione e informe na recepção que é hóspede para retirar o "código de barras do proprietário" e o chaveiro localizador.</p>
+      <p><strong>Fora do horário comercial:</strong> entrada fechada. Use o interfone ao lado do portão para identificar-se à portaria.</p>
+
+      <h3>Instruções de saída (Check-out)</h3>
+      <p>Devolva na recepção o cartão com o código de barras e o chaveiro localizador — é indispensável.</p>
+    </section>
+
+    <section id="guia-apartamento">
+      <h2>🛋️ Guia do Apartamento</h2>
+
+      <h3>Wi-Fi de Alta Velocidade</h3>
+      <p>Rede: <strong>UH1801 5G</strong><br>Senha: <span class="code">1111801a</span></p>
+
+      <h3>Acomodações</h3>
+      <ul>
+        <li><strong>Suíte:</strong> acústica, blackout + cortina embutida.</li>
+        <li><strong>Sala:</strong> sofá em L para até duas pessoas dormirem sem montar cama. Cortina nível 3 (luz suave).</li>
+      </ul>
+
+      <h3>Cozinha e Lavanderia</h3>
+      <ul>
+        <li><strong>Manuais:</strong> primeira gaveta da cozinha — pasta com manuais de todos os equipamentos.</li>
+        <li><strong>Água quente:</strong> torneira do lado esquerdo (pia da cozinha e banheiro).</li>
+        <li><strong>Água filtrada:</strong> filtro ao lado da pia.</li>
+      </ul>
+
+      <h3>Itens de Conforto</h3>
+      <ul>
+        <li><strong>Enxoval:</strong> jogo completo + reserva.</li>
+        <li><strong>Secador de cabelo:</strong> banheiro da suíte.</li>
+        <li><strong>Tábua e ferro:</strong> no closet (ferro com desligamento automático).</li>
+        <li><strong>Segurança:</strong> alarme de fumaça na sala; detectores de CO₂ nos corredores do prédio.</li>
+      </ul>
+    </section>
+
+    <section id="comodidades">
+      <h2>🏢 Comodidades do Condomínio</h2>
+      <p>Sinta-se livre para usar as áreas de lazer.</p>
+
+      <h3>Piscina, Academia e Sauna</h3>
+      <p>Localização: 20º andar — vista 360°. Piscina semi-coberta e climatizada. Acesso livre.</p>
+
+      <h3>Espaço Gourmet</h3>
+      <p>Localização: mezanino. Uso mediante reserva e custo — entre em contato para agendar e consultar valores.</p>
+    </section>
+
+    <section id="regras">
+      <h2>📜 Regras da Casa e do Condomínio</h2>
+      <ul>
+        <li><strong>Fumo:</strong> proibido em qualquer área do apartamento — multa em caso de descumprimento.</li>
+        <li><strong>Lixo:</strong> descarte apenas na área designada, 1º subsolo (-1). Não deixar nos corredores.</li>
+        <li><strong>Hóspedes:</strong> capacidade máxima 3 hóspedes. Não são permitidos visitantes não registrados.</li>
+        <li><strong>Festas e eventos:</strong> proibidos.</li>
+        <li><strong>Silêncio:</strong> respeite o horário de silêncio do condomínio.</li>
+      </ul>
+    </section>
+
+    <section id="checkout">
+      <h2>👋 Check-out</h2>
+      <p><strong>Horário:</strong> até às 10:00.</p>
+      <p>Procedimento: notifique a recepção no momento da saída e envie mensagem pelo chat do Airbnb avisando sobre sua partida para agendarmos a limpeza. Não esqueça de devolver o cartão de estacionamento e o chaveiro localizador.</p>
+    </section>
+
+    <section id="vila-olimpia">
+      <h2>📍 Explorando a Vila Olímpia — Dicas</h2>
+      <p>Você está em uma das áreas mais nobres e completas de São Paulo. Seleção de lugares que adoramos:</p>
+
+      <div class="places">
+        <div class="places-group">
+          <h3>🍽️ Para comer</h3>
+          <a href="https://www.google.com/maps/search/Pobre+Juan+Vila+Ol%C3%ADmpia" target="_blank" rel="noopener">Pobre Juan — parrilla premium</a>
+          <a href="https://www.google.com/maps/search/Figueira+Rubaiyat" target="_blank" rel="noopener">Figueira Rubaiyat — experiência sob a figueira</a>
+          <a href="https://www.google.com/maps/search/Eataly+SP" target="_blank" rel="noopener">Eataly — gastronomia italiana</a>
+          <a href="https://www.google.com/maps/search/Galeto+di+Paolo" target="_blank" rel="noopener">Galeto Di Paolo</a>
+          <a href="https://www.google.com/maps/search/Praca+Sao+Lourenco" target="_blank" rel="noopener">Praça São Lourenço</a>
+          <a href="https://www.google.com/maps/search/Ruella+Bistro" target="_blank" rel="noopener">Ruella Bistrô</a>
+          <a href="https://www.google.com/maps/search/Coco+Bambu" target="_blank" rel="noopener">Coco Bambu</a>
+        </div>
+
+        <div class="places-group">
+          <h3>🎭 Cultura & Lazer</h3>
+          <a href="https://www.google.com/maps/search/Teatro+Santander+JK+Iguatemi" target="_blank" rel="noopener">Teatro Santander (JK Iguatemi)</a>
+          <a href="https://www.google.com/maps/search/Teatro+Claro+Mais+Vila+Ol%C3%ADmpia" target="_blank" rel="noopener">Teatro Claro Mais (Vila Olímpia)</a>
+          <a href="https://www.google.com/maps/search/Parque+do+Povo" target="_blank" rel="noopener">Parque do Povo</a>
+          <a href="https://www.google.com/maps/search/Parque+Ibirapuera" target="_blank" rel="noopener">Parque Ibirapuera (10 min de carro)</a>
+          <a href="https://www.google.com/maps/search/Bar+do+Juarez" target="_blank" rel="noopener">Bar do Juarez</a>
+          <a href="https://www.google.com/maps/search/Tatu+Bola" target="_blank" rel="noopener">Tatu Bola</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Desejamos a você uma estadia fantástica e memorável.</p>
+      <p>
+        <a href="https://wa.me/55[SEU_NUMERO_SEM_+]" target="_blank" rel="noopener" class="cta">Qualquer dúvida, chame no WhatsApp</a>
+      </p>
+      <p class="muted" style="margin-top: 24px;">Observação: substitua os placeholders <code>[SEU_NUMERO_SEM_+]</code>, <code>[SEU_TEL]</code> e <code>jean@[seu-dominio].com</code> pelos dados reais antes de publicar.</p>
+    </footer>
+  </div>
+</body>
+</html>
